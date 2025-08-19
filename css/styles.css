@@ -1,0 +1,418 @@
+/* ==========================================================================
+   JDC Talentos · CSS Base
+   Organização por seções + boas práticas de legibilidade e acessibilidade
+   --------------------------------------------------------------------------
+   Sumário:
+   01) Design tokens (variáveis)
+   02) Reset & bases globais
+   03) Utilitários & container
+   04) Acessibilidade (skip-link)
+   05) Header, navegação e backdrop
+   06) Botões (btn)
+   07) Hero
+   08) Seções
+   09) Cards de serviços
+   10) Preços
+   11) Galeria
+   12) Localização
+   13) Formulário
+   14) WhatsApp flutuante
+   15) Footer
+   16) Animações
+   17) Preferências do usuário (reduced-motion)
+   18) Media queries
+   ========================================================================== */
+
+
+/* 01) Design tokens ------------------------------------------------------- */
+
+:root {
+  --black: #0b0b0b;
+  --white: #ffffff;
+  --red: #e11d2e;
+  --blue: #2563eb;
+
+  --gray-900: #111827;
+  --gray-700: #374151;
+  --gray-500: #6b7280;
+  --gray-200: #e5e7eb;
+
+  --bg: #0f1115;
+  --surface: #151923;
+  --surface-alt: #0f141d;
+
+  --text: #e6e7ea;
+  --muted: #aab0bb;
+
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --container: 1120px;
+  --grad: linear-gradient(135deg, var(--red), var(--blue));
+}
+
+
+/* 02) Reset & bases globais ---------------------------------------------- */
+
+* { box-sizing: border-box; min-width: 0; }
+
+html, body { height: 100%; overflow-x: hidden; } /* evita barra horizontal */
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.no-scroll { overflow: hidden; }
+
+img { max-width: 100%; display: block; }
+
+a {
+  text-decoration: none;
+}
+
+
+/* 03) Utilitários & container -------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.center { text-align: center; }
+.note { color: #9aa3b2; font-size: 13px; }
+
+
+/* 04) Acessibilidade (skip-link) ----------------------------------------- */
+
+.skip-link {
+  position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+
+.skip-link:focus {
+  position: fixed; left: 16px; top: 16px; width: auto; height: auto;
+  background: var(--surface); color: var(--white);
+  padding: 8px 12px; border-radius: 8px; z-index: 1000;
+}
+
+
+/* 05) Header, navegação e backdrop --------------------------------------- */
+
+.header {
+  position: sticky; top: 0; z-index: 60; overflow: visible;
+  backdrop-filter: saturate(1.1) blur(8px);
+  background: linear-gradient(180deg, rgba(10,12,16,.9), rgba(10,12,16,.6));
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.header__wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; overflow: visible; position: relative;
+}
+
+/* Logo */
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--white); text-decoration: none; font-weight: 700; z-index: 101;
+}
+
+.logo__img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; }
+.logo__text { letter-spacing: .5px; }
+.logo__text strong {
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Botão do menu (mobile) */
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid rgba(255,255,255,.08);
+  transition: transform .08s ease, background .2s ease, border-color .2s ease;
+  z-index: 101; cursor: pointer;
+}
+.nav-toggle:active { transform: translateY(1px); }
+.nav-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Menu lateral (mobile) */
+.nav {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: min(100%, 320px); height: 100vh;
+  background: var(--surface);
+  border-left: 1px solid rgba(255,255,255,.06);
+  padding: 80px 24px 24px;
+  overflow-y: auto; z-index: 100;
+  transform: translateX(100%);
+  transition: transform .3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav.open { transform: translateX(0); box-shadow: -20px 0 40px rgba(0,0,0,0.55); }
+
+.nav-close {
+  position: absolute; top: 16px; right: 16px; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; border: none; color: var(--text);
+  font-size: 24px; cursor: pointer; z-index: 1;
+}
+
+.nav ul {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 12px;
+}
+
+.nav a {
+  display: block; padding: 14px 16px; color: var(--text);
+  text-decoration: none; border-radius: 12px; border: 1px solid transparent;
+  font-weight: 600; transition: all .2s ease;
+}
+.nav a:hover { border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.03); }
+
+/* Backdrop para o off-canvas */
+.nav-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7); z-index: 90;
+  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+.nav-backdrop.show { opacity: 1; pointer-events: auto; }
+
+
+/* 06) Botões (btn) -------------------------------------------------------- */
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:12px 18px; border-radius:12px; text-decoration:none; font-weight:700; letter-spacing:.3px;
+  border:1px solid transparent; cursor:pointer;
+  transition: transform .08s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.btn--primary{
+  color: var(--white); background: var(--grad);
+  box-shadow: 0 8px 20px rgba(226,29,46,.25), 0 8px 24px rgba(37,99,235,.18);
+}
+.btn--primary:hover{ filter: saturate(1.1); }
+
+.btn--ghost{
+  color: var(--text); background: transparent; border-color: rgba(255,255,255,.16);
+}
+.btn--ghost:hover{ background: rgba(255, 255, 255, 0.06); }
+
+
+/* 07) Hero ---------------------------------------------------------------- */
+
+.hero{
+  padding:48px 0 24px;
+  background:
+    radial-gradient(1000px 400px at 10% -20%, rgba(225,29,46,.25), transparent),
+    radial-gradient(800px 360px at 90% -30%, rgba(37,99,235,.22), transparent);
+}
+.hero__grid{ display:grid; gap:28px; }
+.hero__copy h1{ font-size:clamp(28px, 4.2vw, 48px); line-height:1.15; margin:0 0 8px; }
+.text-gradient{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero__copy p{ font-size:clamp(15px,1.8vw,18px); color:var(--muted); margin:0 0 16px; }
+.hero__badges{ display:flex; flex-wrap:wrap; gap:10px 14px; padding:0; margin:16px 0 0; list-style:none; color:#cfd3db; }
+
+.hero__photo{ position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid rgba(255,255,255,.08); background:var(--surface); }
+.hero__photo img{ aspect-ratio: 4 / 3; object-fit:cover; width:100%; height:auto; }
+.hero__shine{
+  position:absolute; inset:0;
+  background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.06) 40%, transparent 60%);
+  transform:translateX(-100%); animation: shine 4s ease-in-out infinite;
+}
+@keyframes shine { to { transform: translateX(100%); } }
+
+
+/* 08) Seções -------------------------------------------------------------- */
+
+.section{ padding:64px 0; }
+.section--alt{ background: var(--surface-alt); }
+.section__head h2{ margin:0 0 6px; font-size:clamp(22px, 3vw, 32px); }
+.section__head p{ color: var(--muted); margin:0; }
+
+
+/* 09) Cards de serviços --------------------------------------------------- */
+
+.cards{
+  display:grid; grid-template-columns:1fr; gap:14px; margin-top:20px;
+}
+.card{
+  background:var(--surface); border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius); padding:18px; box-shadow:var(--shadow);
+  transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover{ transform: translateY(-2px); border-color: rgba(255,255,255,.16); }
+.card__icon{ font-size:28px; margin-bottom:8px; }
+.card h3{ margin:0 0 6px; }
+.card p{ margin:0; color: var(--muted); }
+
+
+/* 10) Preços -------------------------------------------------------------- */
+
+.prices{ display:grid; gap:10px; margin-top:20px; }
+.price-item{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:14px 16px; border-radius:14px; background:var(--surface);
+  border:1px solid rgba(255,255,255,.08);
+}
+.price-item .price{ font-weight:800; color: var(--white); }
+
+
+/* 11) Galeria ------------------------------------------------------------- */
+
+.gallery{
+  display:grid; gap:10px; grid-template-columns:1fr 1fr; margin-top:20px;
+}
+.gallery figure{
+  margin:0; border-radius:14px; overflow:hidden;
+  border:1px solid rgba(255,255,255,.08); background:var(--surface);
+}
+.gallery img{ width:100%; height:100%; object-fit:cover; aspect-ratio: 1 / 1; }
+
+
+/* 12) Localização --------------------------------------------------------- */
+
+.grid-2{ display:grid; gap:16px; }
+
+.loc__info h3{ margin:14px 0 6px; }
+.hours{ list-style:none; padding:0; margin:8px 0 0; display:grid; gap:6px; }
+.hours li{ display:flex; justify-content:space-between; gap:10px; color:#d4d7de; }
+
+.loc__card{
+  background:var(--surface); border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius); padding:16px;
+}
+
+.loc__map-skeleton{
+  height:240px; border-radius:12px;
+  background:linear-gradient(90deg, #202635, #1b2230, #202635);
+  position:relative; overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);
+  display:flex; align-items:center; justify-content:center; color:#cbd5e1;
+}
+.loc__map-skeleton .pulse{
+  position:absolute; inset:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent);
+  animation:pulse 2s infinite;
+}
+.loc__map-skeleton span{ position:relative; z-index:1; }
+@keyframes pulse{ 50% { opacity:.4; } }
+
+
+/* 13) Formulário ---------------------------------------------------------- */
+
+.form{ display:grid; gap:12px; max-width:720px; margin-inline:auto; }
+.form__row{ display:grid; gap:6px; }
+label{ font-weight:600; }
+
+input, select, textarea{
+  width:100%; padding:12px 12px; border-radius:12px;
+  color:var(--text); background:#0b111b;
+  border:1px solid rgba(255,255,255,.12); outline: none;
+}
+input:focus, select:focus, textarea:focus{
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.18);
+}
+.form__actions{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+
+
+/* 14) WhatsApp flutuante -------------------------------------------------- */
+
+.whats-float{
+  position:fixed; right:16px; bottom:18px;
+  width:56px; height:56px; border-radius:16px; z-index:70;
+  display:grid; place-items:center;
+  background:#22c55e;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.15);
+}
+.whats-float img{
+  width:28px; height:28px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.3));
+}
+.whats-float:hover{ filter: saturate(1.1); }
+
+.whats-float i {
+  font-size: 28px;
+  color: white;
+}
+
+
+/* 15) Footer -------------------------------------------------------------- */
+
+.footer{
+  border-top:1px solid rgba(255,255,255,.08);
+  background:#0b0f17; padding:24px 0; color:#cdd2db;
+}
+.footer__wrap{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+}
+.footer__nav a{ color:#cdd2db; text-decoration:none; margin-left:12px; }
+.footer__nav a:hover{ text-decoration:underline; }
+
+
+/* 16) Animações ----------------------------------------------------------- */
+
+.reveal{
+  opacity:0; transform:translateY(14px);
+  transition: opacity .6s ease, transform .6s ease;
+  will-change: transform, opacity;
+}
+.reveal.is-visible{ opacity:1; transform:none; }
+
+.delay-1{ transition-delay:.08s; }
+.delay-2{ transition-delay:.16s; }
+.delay-3{ transition-delay:.24s; }
+
+
+/* 17) Preferências do usuário (reduced-motion) --------------------------- */
+
+@media (prefers-reduced-motion: reduce){
+  .reveal{ transition:none; opacity:1; transform:none; }
+  .hero__shine{ animation:none; }
+}
+
+
+/* 18) Media queries ------------------------------------------------------- */
+
+/* >=720px: grid dos cards */
+@media (min-width: 720px){
+  .cards{ grid-template-columns: repeat(2, 1fr); }
+}
+
+/* >=920px: grid da galeria */
+@media (min-width: 920px){
+  .gallery{ grid-template-columns: repeat(3, 1fr); }
+}
+
+/* >=960px: ajustes de hero e grid-2 + nav desktop inline */
+@media (min-width: 960px){
+  .hero{ padding: 76px 0; }
+  .hero__grid{ grid-template-columns: 1.08fr .92fr; align-items: center; }
+
+  .grid-2{ grid-template-columns: 1fr 1fr; }
+
+  /* Nav desktop (consolidado; remove duplicidade) */
+  .nav{
+    position: static; inset: auto; width: auto; height: auto;
+    background: transparent; border: 0; padding: 0;
+    transform: none; transition: none; overflow: visible; box-shadow: none;
+  }
+  .nav ul{ display: flex; gap: 8px; }
+  .nav-backdrop{ display: none; }
+  .nav-toggle, .nav-close{ display: none; }
+}
+
+/* >=1080px: cards 4 colunas */
+@media (min-width: 1080px){
+  .cards{ grid-template-columns: repeat(4, 1fr); }
+}
